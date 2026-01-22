@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Agendamento</title>
+  <link rel="stylesheet" href="frontend/style.css">
+</head>
+<body>
+<div class="container">
+  <h1>💇 Agendar Horário</h1>
+
+  <input id="nome" placeholder="Nome completo">
+  <input id="email" placeholder="Email">
+  <input id="telefone" placeholder="Telefone">
+
+  <select id="servico">
+    <option value="1">Corte de cabelo</option>
+    <option value="2">Escova</option>
+    <option value="3">Manicure</option>
+  </select>
+
+  <input id="data" type="date">
+
+  <select id="horario">
+    <option value="09:00">09:00</option>
+    <option value="10:00">10:00</option>
+    <option value="11:00">11:00</option>
+    <option value="14:00">14:00</option>
+    <option value="15:00">15:00</option>
+    <option value="16:00">16:00</option>
+  </select>
+
+  <button onclick="agendar()">Agendar</button>
+</div>
+
+<script>
+function agendar() {
+  fetch("http://localhost:3000/agendamento", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      nome: nome.value,
+      email: email.value,
+      telefone: telefone.value,
+      servico_id: servico.value,
+      data: data.value,
+      horario: horario.value
+    })
+  })
+  .then(r => r.text())
+  .then(msg => alert(msg))
+  .catch(() => alert("Erro ao agendar"));
+}
+</script>
+</body>
+</html>
+

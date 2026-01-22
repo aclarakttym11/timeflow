@@ -1,0 +1,8 @@
+{
+  "name": "salao-backend",
+  "dependencies": {
+    "express": "^4.18.2",
+    "pg": "^8.11.1",
+    "cors": "^2.8.5"
+  }
+}

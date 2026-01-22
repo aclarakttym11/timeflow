@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Agenda da Profissional</title>
+  <link rel="stylesheet" href="frontend/style.css">
+</head>
+<body>
+<div class="container">
+  <h1>📅 Agenda do Dia</h1>
+
+  <input id="dataBusca" type="date">
+  <button onclick="buscarAgenda()">Ver Agenda</button>
+
+  <ul id="lista"></ul>
+</div>
+
+<script>
+function buscarAgenda() {
+  fetch("http://localhost:3000/agenda/" + dataBusca.value)
+    .then(r => r.json())
+    .then(dados => {
+      lista.innerHTML = "";
+      dados.forEach(a => {
+        lista.innerHTML += `<li>${a.horario} - ${a.cliente} (${a.servico})</li>`;
+      });
+    });
+}
+</script>
+</body>
+</html>
